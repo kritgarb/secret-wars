@@ -279,20 +279,6 @@ O código ainda não tem licença definida. Nomes e logotipo pertencem à Marvel
 
 - [@kritgarb](https://www.github.com/kritgarb)
 
-## 🚀 Sobre mim
-
-Sou Benjamin Vieira, desenvolvedor full stack e líder técnico. CEO da Bendev Solutions e da Domus, e CTO da Mible.
-
-## 🛠 Habilidades
-
-TypeScript, JavaScript, Python, Ruby, Next.js, React, Vue.js, Node.js, PostgreSQL, Docker...
-
-## 🔗 Links
-
-[![site](https://img.shields.io/badge/bendev_solutions-000?style=for-the-badge&logoColor=white)](https://bendevsolutions.com/)
-[![linkedin](https://img.shields.io/badge/linkedin-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/garbkrit/)
-[![twitter](https://img.shields.io/badge/twitter-1DA1F2?style=for-the-badge&logo=twitter&logoColor=white)](https://twitter.com/benStudytt)
-
 ## Apêndice
 
 O planeta e a história completa estão em *Guerras Secretas* (2015), de Jonathan Hickman e Esad Ribić, edições 1 a 9.
