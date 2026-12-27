@@ -55,6 +55,28 @@ jobs:
         if: always()
         run: docker logout ghcr.io
 
+  # Avisa por e-mail do GitHub (job vermelho) quando há falha crítica com correção. Não segura a publicação.
+  seguranca:
+    needs: publicar
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      packages: read
+    steps:
+      - name: Procurar falhas conhecidas na imagem
+        env:
+          DIGEST: ${{ needs.publicar.outputs.digest }}
+          TRIVY_USERNAME: ${{ github.actor }}
+          TRIVY_PASSWORD: ${{ github.token }}
+          TRIVY: aquasec/trivy@sha256:05d0126976bdedcd0782a0336f77832dbea1c81b9cc5e4b3a5ea5d2ec863aca7
+        run: |
+          trivy() {
+            docker run --rm -v "$RUNNER_TEMP/trivy:/root/.cache" -e TRIVY_USERNAME -e TRIVY_PASSWORD "$TRIVY" \
+              image --quiet --scanners vuln --ignore-unfixed --skip-dirs /usr/local/lib/node_modules "$@" "$IMAGEM@$DIGEST"
+          }
+          trivy --severity HIGH,CRITICAL
+          trivy --severity CRITICAL --exit-code 1 > /dev/null
+
   deploy:
     needs: publicar
     if: github.ref == 'refs/heads/main'
