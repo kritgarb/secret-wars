@@ -3,6 +3,7 @@
 * text=auto eol=lf
 *.webp binary
 *.png binary
+*.jpg binary
 *.woff2 binary
 
 # Mark any vendored files as having been vendored.
