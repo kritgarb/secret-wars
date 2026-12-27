@@ -5,6 +5,7 @@ class DomainsControllerTest < ActionDispatch::IntegrationTest
     get root_path
     assert_response :success
     assert_select "h1 img[alt=?]", "Guerras Secretas: Mundo Bélico"
+    assert_select ".legal a[href=?]", "https://github.com/kritgarb/secret-wars"
     assert_select "[data-detail][hidden]"
     assert_select "[data-catalog][hidden]"
   end
