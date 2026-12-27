@@ -1,0 +1,198 @@
+@font-face { font-family: "Big Shoulders"; src: url("big-shoulders-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Saira"; src: url("saira-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+/* Cor do território aberto; registrada para poder animar. */
+@property --glow { syntax: "<color>"; inherits: true; initial-value: #1f7a55; }
+
+:root {
+  color-scheme: dark;
+  --abyss: #030605;
+  --cloak: #0b241b;
+  --lilac: #c58ad0;
+  --yellow: #f1e04a;
+  --bone: #eceee4;
+  --iron: #c0cac4;
+  --display: "Big Shoulders", Impact, "Arial Narrow", sans-serif;
+  --bar: 4.75rem;
+  --edge: clamp(1.25rem, 3.2vw, 3rem);
+  --column: clamp(20rem, 34vw, 32rem);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--abyss); color: var(--bone); font: 400 1.0625rem/1.55 "Saira", "Segoe UI", sans-serif; overflow: hidden; }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+h1, h2 { font-family: var(--display); font-weight: 900; text-transform: uppercase; text-wrap: balance; }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+h1:focus-visible { outline: none; }
+
+/* Cada território é um capítulo com a própria cor, do chão ao teto. */
+.atlas { position: relative; height: 100svh; overflow: hidden; transition: --glow .9s; background: var(--field); --field: var(--abyss); --title: var(--lilac); }
+.atlas[data-look="quadrinhos"], .atlas[data-view="filmes"], .atlas[data-view="dominios"] { --field: var(--cloak); }
+.atlas.chapter { --field: oklch(from var(--glow) .29 calc(c * .95) h); --title: oklch(from var(--glow) .87 calc(c * .9) h); --iron: oklch(from var(--glow) .85 calc(c * .25) h); }
+
+/* O logo pende do topo da tela, e o planeta nasce por cima do arco da base dele. */
+.wordmark { position: absolute; top: 0; left: 50%; width: min(58vw, 92svh); margin: 0; transform: translateX(-50%); user-select: none; pointer-events: none; animation: hang .7s cubic-bezier(.2, .8, .2, 1); }
+.wordmark img, .brand img { display: block; width: 100%; height: auto; }
+.atlas:not([data-view=""]) .wordmark { visibility: hidden; }
+@keyframes hang { from { transform: translate(-50%, -2.5rem); } }
+
+.stage { position: absolute; inset: 0; }
+.stage canvas { display: block; width: 100%; height: 100%; cursor: grab; opacity: 0; transition: opacity .8s; }
+.stage.ready canvas { opacity: 1; }
+.stage canvas.pointing { cursor: pointer; }
+.stage canvas:active { cursor: grabbing; }
+.labels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+/* Contorno escuro nas letras, como no logo, para ler sobre qualquer terreno. */
+.labels span { position: absolute; left: 0; top: 0; white-space: nowrap; font: 800 1.125rem/1 var(--display); letter-spacing: .015em; text-transform: uppercase; color: #fff; -webkit-text-stroke: 4px #030605; paint-order: stroke fill; opacity: 0; transition: opacity .2s; will-change: transform; }
+.labels span.strong { font-size: 1.75rem; font-weight: 900; color: var(--yellow); }
+.notice { position: absolute; inset: auto 0 34%; max-width: 27rem; margin: 0 auto; padding: 0 1.25rem; text-align: center; }
+
+.bar { position: absolute; z-index: 3; inset: 0 0 auto; height: var(--bar); padding: 0 var(--edge); display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
+.bar a { pointer-events: auto; display: inline-flex; align-items: center; min-height: 2.75rem; }
+.bar nav { display: flex; gap: 1.75rem; margin-left: auto; }
+.bar nav a { font: 800 1.25rem/1 var(--display); letter-spacing: .02em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+.bar nav a:hover, .bar nav a[aria-current] { color: var(--yellow); }
+.bar .brand { align-self: flex-start; width: 11.5rem; }
+.atlas[data-view=""] :is(.brand, .home-link) { display: none; }
+.atlas[data-view="dominios"] .bar { background: var(--field); }
+
+.action { display: inline-flex; align-items: center; min-height: 3.25rem; padding: 0 1.4rem; background: var(--yellow); color: var(--abyss); font: 900 1.375rem/1 var(--display); letter-spacing: .02em; text-transform: uppercase; text-decoration: none; transition: transform .15s, background-color .15s; }
+.action:hover { background: #fff; }
+:is(.action, .zoom button, .look span):active { transform: scale(.96); }
+
+.intro { position: absolute; left: var(--edge); bottom: 1.75rem; width: min(17rem, 19vw); pointer-events: none; }
+.intro p { margin: 0; line-height: 1.45; }
+.intro a { pointer-events: auto; }
+.intro .action { margin: 1.25rem 0; }
+.intro .legal { font-size: .8125rem; color: var(--iron); }
+.atlas:not([data-view=""]) .intro { display: none; }
+
+.controls { position: absolute; z-index: 2; right: var(--edge); bottom: 1.75rem; display: flex; align-items: center; gap: .75rem; }
+.atlas[data-view="dominios"] .controls { display: none; }
+.look { display: flex; margin: 0; padding: 0; border: 0; background: var(--abyss); }
+.look legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.look input { position: absolute; opacity: 0; }
+.look span { display: flex; align-items: center; height: 2.9rem; padding: 0 1.1rem; font: 800 1.1875rem/1 var(--display); letter-spacing: .02em; text-transform: uppercase; cursor: pointer; }
+.look label:hover span { color: var(--yellow); }
+.look input:checked + span { background: var(--bone); color: var(--abyss); }
+.look input:focus-visible + span { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.look[aria-busy="true"] span { cursor: progress; }
+.zoom { display: flex; gap: .25rem; }
+.zoom button { width: 2.9rem; height: 2.9rem; border: 0; background: var(--abyss); color: var(--bone); font: 500 1.5rem/1 "Saira", sans-serif; cursor: pointer; }
+.zoom button:hover { background: var(--yellow); color: var(--abyss); }
+
+/* A ficha: título do tamanho da coluna, texto solto sobre a cor do território. */
+.detail { position: absolute; z-index: 1; left: 0; top: var(--bar); bottom: 0; width: calc(var(--column) + var(--edge)); padding: 1.25rem 0 3rem var(--edge); overflow-y: auto; scrollbar-width: none; }
+.detail article { container-type: inline-size; }
+.detail article > * { animation: rise .5s cubic-bezier(.2, .8, .2, 1) backwards; }
+.detail article > :nth-child(2) { animation-delay: .06s; }
+.detail article > :nth-child(3) { animation-delay: .12s; }
+.detail article > :nth-child(n + 4) { animation-delay: .18s; }
+.detail article > :nth-child(n + 6) { animation-delay: .24s; }
+@keyframes rise { from { opacity: 0; transform: translateY(1.25rem); } }
+.detail h1 { margin: 0 0 1.1rem; font-size: min(100cqi / (var(--letters, 10) * .5), 8.5rem, 21svh); line-height: .94; letter-spacing: -.01em; color: var(--title); }
+[data-fit="6"] { --letters: 6; }
+[data-fit="7"] { --letters: 7; }
+[data-fit="8"] { --letters: 8; }
+[data-fit="9"] { --letters: 9; }
+[data-fit="10"] { --letters: 10; }
+[data-fit="11"] { --letters: 11; }
+[data-fit="12"] { --letters: 12; }
+[data-fit="13"] { --letters: 13; }
+[data-fit="14"] { --letters: 14; }
+[data-fit="15"] { --letters: 15; }
+[data-fit="16"] { --letters: 16; }
+[data-fit="17"] { --letters: 17; }
+.detail .summary { margin: 0; font-size: 1.25rem; line-height: 1.45; }
+.detail dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.5rem; margin: 1.75rem 0 0; }
+.detail dt { color: var(--iron); }
+.detail dd { margin: 0; font-weight: 700; font-size: 1.125rem; line-height: 1.3; }
+.detail h2 { margin: 2.25rem 0 .6rem; font-size: 2rem; line-height: 1; color: var(--title); }
+.comics { display: grid; gap: 1.1rem; margin: 0; padding: 0; list-style: none; }
+.comics strong { display: block; font-size: 1.1875rem; line-height: 1.3; }
+.comics span { display: block; color: var(--iron); }
+.comics a:hover, .sources a:hover { color: var(--yellow); }
+.detail summary { min-height: 2.75rem; padding: .6rem 0; font-weight: 700; color: var(--yellow); cursor: pointer; }
+.sources { margin: 0; padding: 0; list-style: none; }
+.sources a { display: block; padding: .3rem 0; }
+
+.neighbors { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 1.25rem 1rem; margin: .75rem 0 0; padding: 0; list-style: none; }
+.neighbors a { display: block; font: 800 1.25rem/1 var(--display); text-transform: uppercase; text-decoration: none; }
+.neighbors img { display: block; width: 100%; height: auto; margin-bottom: .5rem; transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
+.neighbors a:hover { color: var(--yellow); }
+.neighbors a:hover img { transform: scale(1.08); }
+
+/* O índice é a colcha de retalhos: blocos encostados, cada um na cor do território. */
+.catalog { position: absolute; z-index: 2; inset: 0; padding-top: var(--bar); overflow-y: auto; background: var(--field); }
+.catalog-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.25rem 3rem; padding: 1.25rem var(--edge) 2rem; }
+.catalog h1 { max-width: 13ch; margin: 0; font-size: clamp(3.25rem, 8.6vw, 8.5rem); line-height: .95; letter-spacing: -.01em; color: var(--lilac); }
+.catalog input { width: min(100%, 25rem); height: 3.25rem; padding: 0 1rem; border: 0; border-radius: 0; background: var(--bone); color: var(--abyss); font: 500 1.0625rem/1 "Saira", sans-serif; }
+.catalog input::placeholder { color: #4b5751; opacity: 1; }
+.pieces { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-flow: dense; margin: 0; padding: 0; list-style: none; }
+.pieces li { --tile: #6d7a73; background: oklch(from var(--tile) .37 calc(c * 1.25) h); }
+.pieces :is(.big, .wide) { grid-column: span 2; }
+.pieces .big { grid-row: span 2; }
+.pieces a { display: flex; flex-direction: column; height: 100%; padding: 1.1rem 1.25rem 1.25rem; text-decoration: none; container-type: inline-size; }
+.pieces li:hover, .pieces li:focus-within { background: oklch(from var(--tile) .46 calc(c * 1.25) h); }
+.pieces a:focus-visible { outline-offset: -5px; }
+.pieces img { display: block; width: 100%; height: auto; min-height: 0; margin: auto 0; object-fit: contain; filter: brightness(1.3) saturate(1.35); transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
+.pieces :is(.wide) img { height: 9.5rem; }
+.pieces a:hover img { transform: scale(1.07) rotate(-2deg); }
+.pieces strong { display: block; margin-top: .75rem; font: 900 1.7rem/.92 var(--display); text-transform: uppercase; text-wrap: balance; }
+.pieces .big strong { font-size: clamp(2rem, 14cqi, 4rem); }
+.pieces .wide strong { font-size: 2.25rem; }
+.pieces span { display: block; margin-top: .35rem; line-height: 1.25; }
+.empty { padding: 0 var(--edge) 3rem; font-size: 1.25rem; }
+@supports (animation-timeline: view()) {
+  .pieces img { animation: land linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+  @keyframes land { from { opacity: 0; translate: 0 2.5rem; } }
+}
+
+@media (max-width: 1000px) {
+  .intro { width: min(20rem, 40vw); }
+  .pieces { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Em pé: planeta em cima, texto embaixo. */
+@media (max-width: 700px), (max-width: 1000px) and (orientation: portrait) {
+  .atlas { --bar: 3.75rem; }
+  .bar nav { gap: 1rem; }
+  .bar nav a { font-size: 1.125rem; }
+  .atlas .home-link { display: none; }
+  .wordmark { top: 3.25rem; width: min(100vw, 40rem); mask-image: linear-gradient(transparent, #000 22%); /* funde o corte reto do logo */ }
+  .bar .brand { width: 7.75rem; }
+  .intro { right: var(--edge); bottom: 1rem; width: auto; max-width: 34rem; }
+  .intro p { font-size: 1.0625rem; line-height: 1.4; }
+  .intro .action { margin: .85rem 0; }
+  .controls { left: var(--edge); justify-content: space-between; }
+  .atlas[data-view=""] .controls { bottom: 17.75rem; }
+  .atlas:not([data-view=""]) .controls { bottom: auto; top: calc(46svh - 3.4rem); }
+  .detail { top: 46svh; right: 0; width: auto; padding: 1.1rem var(--edge) 2.5rem; background: var(--field); }
+  .detail h1 { font-size: min(100cqi / (var(--letters, 10) * .5), 6rem); }
+  .detail .summary { font-size: 1.1875rem; }
+}
+@media (max-width: 700px) {
+  .pieces { grid-template-columns: repeat(2, 1fr); }
+  .pieces a { padding: 1rem; }
+  .pieces strong { font-size: 1.5rem; }
+}
+
+/* Celular deitado: pouca altura. */
+@media (max-height: 520px) and (orientation: landscape) {
+  .atlas { --bar: 3.25rem; }
+  .wordmark { width: min(42vw, 92svh); }
+  .bar .brand { width: 8.5rem; }
+  .intro { width: 12.75rem; bottom: .9rem; }
+  .intro p { font-size: .875rem; line-height: 1.35; }
+  .intro .action { min-height: 2.75rem; margin: .6rem 0 0; padding: 0 .9rem; font-size: 1.0625rem; white-space: nowrap; }
+  .intro .legal { display: none; }
+  .controls { bottom: .9rem; }
+  .detail { padding-top: .5rem; }
+  .detail h1 { font-size: min(100cqi / (var(--letters, 10) * .5), 4rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, .atlas { transition: none !important; animation: none !important; }
+}

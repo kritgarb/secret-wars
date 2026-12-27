@@ -1,0 +1,41 @@
+<article data-article="filmes" data-name="Filmes e HQs" data-url="<%= films_path %>" <%= "hidden" unless selected %>>
+  <h1 tabindex="-1" data-fit="14">Dos quadrinhos ao cinema</h1>
+  <p class="summary">Os dois filmes dos Vingadores que fecham a saga se inspiram nas mesmas HQs, sem adaptar nenhuma ao pé da letra.</p>
+
+  <h2>Vingadores: Doomsday</h2>
+  <p>Estreou em 18 de dezembro de 2026.</p>
+  <details>
+    <summary>Mostrar as HQs (spoilers leves da premissa)</summary>
+    <ul class="comics">
+      <li><strong>O Tempo se Esgota</strong> <span>Vingadores e Novos Vingadores, 2014 a 2015, de Jonathan Hickman</span>
+        A influência mais direta, apontada por Kevin Feige. Dela vêm as incursões, em que realidades colidem e se destroem.</li>
+      <li><strong>Guerras Secretas</strong> <span>Edição 1, 2015, de Jonathan Hickman e Esad Ribić</span>
+        O começo da saga em que os universos chegam ao fim.</li>
+      <li><strong>Guerras Secretas</strong> <span>1984, de Jim Shooter e Mike Zeck</span>
+        A saga original, citada pelos irmãos Russo como inspiração.</li>
+    </ul>
+    <p>A maior diferença: os Illuminati, centrais nas HQs de Hickman, não estão no filme.</p>
+  </details>
+
+  <h2>Vingadores: Guerras Secretas</h2>
+  <p>Estreia prevista para 17 de dezembro de 2027. Por enquanto, só dá para falar do que foi anunciado.</p>
+  <ul class="comics">
+    <li><strong>Guerras Secretas</strong> <span>Edições 1 a 9, 2015, de Jonathan Hickman e Esad Ribić</span>
+      A inspiração principal, segundo a Marvel. É nela que Destino governa o planeta deste mapa a partir de <%= link_to "Destinópolis", domain_path("destinopolis"), data: { goto: 19 } %>.</li>
+    <li><strong>Guerras Secretas</strong> <span>1984, de Jim Shooter e Mike Zeck</span>
+      Também citada pelos diretores.</li>
+  </ul>
+  <p>Ainda não há confirmação de quais territórios ou séries derivadas aparecem no filme.</p>
+
+  <h2>Fontes</h2>
+  <ul class="sources">
+    <% {
+      "Marvel: tudo sobre Vingadores: Guerras Secretas" => "https://www.marvel.com/articles/movies/avengers-secret-wars-everything-to-know",
+      "SlashFilm: mudanças em relação às HQs" => "https://www.slashfilm.com/2350922/avengers-doomsday-biggest-changes-marvel-comics-explained/",
+      "Looper: a HQ que mais inspirou o filme" => "https://www.looper.com/2339443/marvel-comic-book-avengers-doomsday-inspiration-explained/",
+      "Inverse: os quadrinhos por trás dos filmes" => "https://www.inverse.com/entertainment/avengers-doomsday-secret-wars-comic-books-explained"
+    }.each do |label, url| %>
+      <li><%= link_to label, url, rel: "noopener", target: "_blank" %></li>
+    <% end %>
+  </ul>
+</article>

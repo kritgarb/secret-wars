@@ -1,0 +1,5 @@
+pin "application"
+pin_all_from "app/javascript/globe", under: "globe"
+pin "three"
+pin "three-core"
+pin "three-orbit-controls"

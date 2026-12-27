@@ -1,0 +1,138 @@
+{
+  "secret-wars": {
+    "gcd_id": 88997,
+    "on_sale": "2015-05-06",
+    "writers": [
+      "Jonathan Hickman"
+    ],
+    "artists": [
+      "Esad Ribić"
+    ]
+  },
+  "secret-wars-journal": {
+    "gcd_id": 89551,
+    "on_sale": "2015-05-27",
+    "writers": [
+      "Pru Shen"
+    ],
+    "artists": [
+      "Ramón F. Bachs"
+    ]
+  },
+  "planet-hulk": {
+    "gcd_id": 89421,
+    "on_sale": "2015-05-20",
+    "writers": [
+      "Sam Humphries"
+    ],
+    "artists": [
+      "Marc Laming"
+    ]
+  },
+  "future-imperfect": {
+    "gcd_id": 89857,
+    "on_sale": "2015-06-03",
+    "writers": [
+      "Peter David"
+    ],
+    "artists": [
+      "Greg Land"
+    ]
+  },
+  "age-of-apocalypse": {
+    "gcd_id": 90726,
+    "on_sale": "2015-07-08",
+    "writers": [
+      "Fabian Nicieza"
+    ],
+    "artists": [
+      "Gerardo Sandoval"
+    ]
+  },
+  "armor-wars": {
+    "gcd_id": 89858,
+    "on_sale": null,
+    "writers": [
+      "James Robinson"
+    ],
+    "artists": [
+      "Mark Bagley"
+    ]
+  },
+  "marvel-1872": {
+    "gcd_id": 90557,
+    "on_sale": "2015-07-08",
+    "writers": [
+      "Gerry Duggan"
+    ],
+    "artists": [
+      "Nik Virella"
+    ]
+  },
+  "spider-island": {
+    "gcd_id": 90561,
+    "on_sale": "2015-07-08",
+    "writers": [],
+    "artists": []
+  },
+  "renew-your-vows": {
+    "gcd_id": 89863,
+    "on_sale": "2015-06-03",
+    "writers": [
+      "Dan Slott"
+    ],
+    "artists": [
+      "Adam Kubert"
+    ]
+  },
+  "weirdworld": {
+    "gcd_id": 89987,
+    "on_sale": "2015-06-10",
+    "writers": [
+      "Jason Aaron"
+    ],
+    "artists": [
+      "Mike Del Mundo"
+    ]
+  },
+  "master-of-kung-fu": {
+    "gcd_id": 89420,
+    "on_sale": "2015-05-20",
+    "writers": [
+      "Haden Blackman"
+    ],
+    "artists": [
+      "Dalibor Talajić"
+    ]
+  },
+  "squadron-sinister": {
+    "gcd_id": 90173,
+    "on_sale": "2015-06-17",
+    "writers": [
+      "Marc Guggenheim"
+    ],
+    "artists": [
+      "Carlos Pacheco"
+    ]
+  },
+  "thors": {
+    "gcd_id": 90171,
+    "on_sale": "2015-06-17",
+    "writers": [
+      "Jason Aaron"
+    ],
+    "artists": [
+      "Chris Sprouse"
+    ]
+  },
+  "spider-verse": {
+    "gcd_id": 89424,
+    "on_sale": "2015-05-20",
+    "writers": [
+      "Mike Costa"
+    ],
+    "artists": [
+      "André Lima Araújo"
+    ]
+  }
+}

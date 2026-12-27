@@ -1,0 +1,1 @@
+{ "name": "battleworld-globe", "private": true, "type": "module", "scripts": { "bake": "node bake.mjs && node pieces.mjs", "pieces": "node pieces.mjs" }, "dependencies": { "sharp": "^0.33.5", "simplex-noise": "4.0.3" } }

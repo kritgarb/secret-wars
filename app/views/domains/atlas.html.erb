@@ -1,0 +1,78 @@
+<%
+  case @view
+  when "filmes"
+    content_for :title, "Filmes e HQs | Mundo Bélico"
+    content_for :description, "Quais quadrinhos inspiraram Vingadores: Doomsday e o que esperar de Vingadores: Guerras Secretas."
+  when "dominios"
+    content_for :title, "Territórios | Mundo Bélico"
+    content_for :description, "Os 41 territórios do Mundo Bélico, da Terra Verde ao Escudo, com quem governa cada um."
+  when /\d/
+    content_for :title, "#{@selected.name} | Mundo Bélico"
+    content_for :description, @selected.summary
+  end
+  detail_open = @selected || @view == "filmes"
+%>
+<div class="atlas" data-atlas data-view="<%= @view %>" data-look="filme">
+  <h1 class="wordmark"><%= image_tag "logo.webp", alt: "Guerras Secretas: Mundo Bélico", width: 1470, height: 500 %></h1>
+
+  <div class="stage" data-stage>
+    <canvas aria-label="Globo 3D do Mundo Bélico. Para navegar pelo teclado, abra Territórios."></canvas>
+    <div class="labels" data-labels aria-hidden="true"></div>
+  </div>
+  <p class="notice" data-notice role="status">Carregando o planeta…</p>
+
+  <header class="bar">
+    <a class="brand" href="<%= root_path %>" data-goto=""><%= image_tag "logo.webp", alt: "Mundo Bélico, página inicial", width: 1470, height: 500 %></a>
+    <nav aria-label="Principal">
+      <a class="home-link" href="<%= root_path %>" data-goto="" <%= tag.attributes("aria-current": ("page" if @view.empty?)) %>>Planeta</a>
+      <a href="<%= domains_path %>" data-goto="dominios" <%= tag.attributes("aria-current": ("page" if @view == "dominios")) %>>Territórios</a>
+      <a href="<%= films_path %>" data-goto="filmes" <%= tag.attributes("aria-current": ("page" if @view == "filmes")) %>>Filmes e HQs</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="intro">
+      <p>O Doutor Destino juntou os restos do multiverso em um só planeta. Gire o globo e toque em um território para saber quem manda ali e em qual HQ ler.</p>
+      <a class="action" href="<%= domains_path %>" data-goto="dominios">Ver os 41 territórios</a>
+      <p class="legal">Projeto de fã, sem vínculo com Marvel ou Disney. Nomes e logotipo são da Marvel.<br>Dados das HQs: <a href="https://www.comics.org" rel="noopener">Grand Comics Database</a>, CC BY-SA 4.0.</p>
+    </div>
+
+    <section class="detail" data-detail <%= "hidden" unless detail_open %>>
+      <% @domains.each do |domain| %>
+        <%= render "domain", domain: domain, selected: domain == @selected %>
+      <% end %>
+      <%= render "films", selected: @view == "filmes" %>
+    </section>
+
+    <section class="catalog" data-catalog <%= "hidden" unless @view == "dominios" %>>
+      <div class="catalog-head">
+        <h1 tabindex="-1">41 pedaços de mundos mortos</h1>
+        <input type="search" data-search placeholder="Buscar território, governante ou HQ" aria-label="Buscar território, governante ou HQ" autocomplete="off">
+      </div>
+      <ul class="pieces" data-list>
+        <% @domains.each do |domain| %>
+          <li data-text="<%= domain.search_text %>" data-color="<%= domain.color %>" <%= tag.attributes(class: tile_size(domain)) %>>
+            <a href="<%= domain_path(domain) %>" data-goto="<%= domain.number %>">
+              <img src="<%= domain.piece_path %>" alt="" width="360" height="280" loading="lazy" decoding="async">
+              <strong><%= domain.name %></strong>
+              <span><%= domain.baron || "Sem barão identificado" %></span>
+            </a>
+          </li>
+        <% end %>
+      </ul>
+      <p class="empty" data-empty hidden>Nada com esse nome. Tente um governante, como “Maestro”, ou o título de uma HQ.</p>
+    </section>
+  </main>
+
+  <div class="controls" data-controls hidden>
+    <fieldset class="look">
+      <legend>Visual do planeta</legend>
+      <label><input type="radio" name="look" value="filme" checked><span>Filme</span></label>
+      <label><input type="radio" name="look" value="quadrinhos"><span>Quadrinhos</span></label>
+    </fieldset>
+    <div class="zoom">
+      <button type="button" data-zoom-by="1.25" aria-label="Afastar">−</button>
+      <button type="button" data-zoom-by="0.8" aria-label="Aproximar">+</button>
+    </div>
+  </div>
+</div>

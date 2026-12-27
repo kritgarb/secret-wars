@@ -1,0 +1,44 @@
+# Séries citadas pelos domínios. "gcd_id" é o id em https://www.comics.org.
+# "original" só aparece quando o título em português é outro.
+# Datas e créditos vêm do Grand Comics Database: bin/rails comics:sync
+secret-wars: { title: "Guerras Secretas", original: "Secret Wars", issues: "1–9", gcd_id: 88997 }
+secret-wars-journal: { title: "Diário das Guerras Secretas", original: "Secret Wars Journal", issues: "1–5", gcd_id: 89551 }
+planet-hulk: { title: "Planeta Hulk", original: "Planet Hulk", issues: "1–5", gcd_id: 89421 }
+future-imperfect: { title: "Futuro Imperfeito", original: "Future Imperfect", issues: "1–5", gcd_id: 89857 }
+age-of-apocalypse: { title: "Era do Apocalipse", original: "Age of Apocalypse", issues: "1–5", gcd_id: 90726 }
+armor-wars: { title: "Guerra das Armaduras", original: "Armor Wars", issues: "1–5", gcd_id: 89858 }
+marvel-1872: { title: "1872", issues: "1–4", gcd_id: 90557 }
+spider-island: { title: "Ilha-Aranha", original: "Spider-Island", issues: "1–5", gcd_id: 90561 }
+renew-your-vows: { title: "Homem-Aranha: Renove Seus Votos", original: "Amazing Spider-Man: Renew Your Vows", issues: "1–5", gcd_id: 89863 }
+witch-hunter-angela: { title: "1602: Angela, Caçadora de Bruxas", original: "1602: Witch Hunter Angela", issues: "1–4" }
+weirdworld: { title: "Mundo Estranho", original: "Weirdworld", issues: "1–5", gcd_id: 89987 }
+master-of-kung-fu: { title: "Mestre do Kung Fu", original: "Master of Kung Fu", issues: "1–4", gcd_id: 89420 }
+squadron-sinister: { title: "Esquadrão Sinistro", original: "Squadron Sinister", issues: "1–4", gcd_id: 90173 }
+thors: { title: Thors, issues: "1–4", gcd_id: 90171 }
+spider-verse: { title: "Aranhaverso", original: "Spider-Verse", issues: "1–5", gcd_id: 89424 }
+little-marvel: { title: "Pequena Marvel: Vingadores vs. X-Men", original: "Giant-Size Little Marvel: AvX", issues: "1–4", gcd_id: 89865 }
+runaways: { title: "Fugitivos", original: "Runaways", issues: "1–4", gcd_id: 90174 }
+ghost-racers: { title: "Corredores Fantasmas", original: "Ghost Racers", issues: "1–4" }
+attilan-rising: { title: "Inumanos: A Ascensão de Attilan", original: "Inhumans: Attilan Rising", issues: "1–5" }
+ultimate-end: { title: "O Fim do Universo Ultimate", original: "Ultimate End", issues: "1–5", gcd_id: 89425 }
+mrs-deadpool: { title: "Sra. Deadpool e o Comando Selvagem", original: "Mrs. Deadpool and the Howling Commandos", issues: "1–4" }
+korvac-saga: { title: "A Saga de Korvac", original: "Korvac Saga", issues: "1–4" }
+mighty-defenders: { title: "Capitão Britânia e os Poderosos Defensores", original: "Captain Britain and the Mighty Defenders", issues: "1–2", gcd_id: 90753 }
+civil-war: { title: "Guerra Civil", original: "Civil War", issues: "1–5", gcd_id: 90562 }
+howard-the-human: { title: "Howard, o Humano", original: "Howard the Human", issues: "1", gcd_id: 91822 }
+where-monsters-dwell: { title: "Onde Habitam os Monstros", original: "Where Monsters Dwell", issues: "1–5", gcd_id: 89542 }
+hail-hydra: { title: "Salve a Hidra", original: "Hail Hydra", issues: "1–4", gcd_id: 90756 }
+secret-wars-2099: { title: "Guerras Secretas 2099", original: "Secret Wars 2099", issues: "1–5", gcd_id: 89541 }
+carol-corps: { title: "Capitã Marvel e a Tropa Carol", original: "Captain Marvel & the Carol Corps", issues: "1–4", gcd_id: 90000 }
+house-of-m: { title: "Dinastia M", original: "House of M", issues: "1–4", gcd_id: 91821 }
+years-of-future-past: { title: "X-Men: Anos de um Futuro Esquecido", original: "X-Men: Years of Future Past", issues: "1–5" }
+old-man-logan: { title: "O Velho Logan", original: "Old Man Logan", issues: "1–5" }
+e-is-for-extinction: { title: "E de Extinção", original: "E Is for Extinction", issues: "1–4" }
+x-men-92: { title: "X-Men '92", issues: "1–4" }
+modok-assassin: { title: "M.O.D.O.K. Assassino", original: "M.O.D.O.K.: Assassin", issues: "1–5" }
+a-force: { title: "Força-V", original: "A-Force", issues: "1–5" }
+inferno: { title: Inferno, issues: "1–5" }
+marvel-zombies: { title: "Zumbis Marvel", original: "Marvel Zombies", issues: "1–4" }
+age-of-ultron-vs-zombies: { title: "Era de Ultron vs. Zumbis Marvel", original: "Age of Ultron vs. Marvel Zombies", issues: "1–4" }
+infinity-gauntlet: { title: "Desafio Infinito", original: "Infinity Gauntlet", issues: "1–5" }
+siege: { title: "Cerco", original: "Siege", issues: "1–4" }

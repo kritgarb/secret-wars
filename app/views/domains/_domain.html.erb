@@ -1,0 +1,39 @@
+<article data-article="<%= domain.number %>" data-name="<%= domain.name %>" data-url="<%= domain_path(domain) %>" data-color="<%= domain.color %>" <%= "hidden" unless selected %>>
+  <h1 tabindex="-1" data-fit="<%= title_fit(domain.name) %>"><%= domain.name %></h1>
+  <p class="summary"><%= domain.summary %></p>
+  <dl>
+    <div>
+      <dt>Quem governa</dt>
+      <dd><%= domain.baron || "Sem barão identificado" %></dd>
+    </div>
+    <div>
+      <dt>Realidade de origem</dt>
+      <dd><%= domain.earth ? "Terra-#{domain.earth}" : "Várias misturadas" %></dd>
+    </div>
+  </dl>
+  <h2>Onde ler</h2>
+  <% if domain.comics.any? %>
+    <ul class="comics">
+      <% domain.comics.each do |comic| %>
+        <li>
+          <strong><%= comic.url ? link_to(comic.title, comic.url, rel: "noopener", target: "_blank") : comic.title %></strong>
+          <% if comic.original %><span lang="en"><%= comic.original %></span><% end %>
+          <span><%= issues_label(comic) %><%= ", a partir de #{month_and_year(comic.on_sale)}" if comic.on_sale %></span>
+          <% if comic.writers.any? %>
+            <span>Roteiro de <%= comic.writers.to_sentence %><%= ", arte de #{comic.artists.to_sentence}" if comic.artists.any? %></span>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>Este território não teve série própria.</p>
+  <% end %>
+  <% if domain.neighbors.any? %>
+    <h2><%= domain.beyond_shield? ? "Além do Escudo" : "Territórios vizinhos" %></h2>
+    <ul class="neighbors">
+      <% domain.neighbors.each do |neighbor| %>
+        <li><a href="<%= domain_path(neighbor) %>" data-goto="<%= neighbor.number %>"><img src="<%= neighbor.piece_path %>" alt="" width="360" height="280" loading="lazy" decoding="async"><%= neighbor.name %></a></li>
+      <% end %>
+    </ul>
+  <% end %>
+</article>
