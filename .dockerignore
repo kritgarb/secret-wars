@@ -1,0 +1,10 @@
+.git
+.github
+.env*
+config/master.key
+script
+test
+log/*
+tmp/*
+.bundle
+vendor/bundle
