@@ -1,6 +1,4 @@
 module DomainsHelper
-  MONTHS = %w[janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro].freeze
-
   # Letras da linha mais longa quando o título quebra em até duas linhas. O CSS usa para encher a coluna.
   def title_fit(title)
     words = title.split
@@ -16,7 +14,13 @@ module DomainsHelper
     end
   end
 
-  def month_and_year(date) = "#{MONTHS[date.month - 1]} de #{date.year}"
+  def issues_label(comic)
+    return t("domains.comic.single_issue") if comic.single_issue?
 
-  def issues_label(comic) = comic.single_issue? ? "Edição 1" : "Edições #{comic.issues.sub("–", " a ")}"
+    first, last = comic.issues.split("–")
+    t("domains.comic.issues", first: first, last: last)
+  end
+
+  # O outro idioma, como o visitante o chama, e o código usado no endereço.
+  def other_language = I18n.locale == :en ? { code: "pt", lang: "pt-BR", name: "Ver em português" } : { code: "en", lang: "en", name: "View in English" }
 end

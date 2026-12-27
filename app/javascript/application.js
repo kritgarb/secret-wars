@@ -7,12 +7,12 @@ async function start(root) {
   const keyOf = (value) => (/^\d+$/.test(value) ? Number(value) : value)
   const isDomain = (key) => typeof key === "number"
   const articles = new Map([...root.querySelectorAll("[data-article]")].map((el) => [keyOf(el.dataset.article), el]))
-  const navLinks = [...root.querySelectorAll(".bar nav a")]
+  const navLinks = [...root.querySelectorAll(".bar nav a[data-goto]")]
   const urls = new Map([
     ...[...articles].map(([key, el]) => [key, el.dataset.url]),
-    ...[...root.querySelectorAll(".bar a")].map((a) => [keyOf(a.dataset.goto), a.getAttribute("href")]),
+    ...[...root.querySelectorAll(".bar a[data-goto]")].map((a) => [keyOf(a.dataset.goto), a.getAttribute("href")]),
   ])
-  const titles = new Map([["dominios", "Territórios"], ...[...articles].map(([key, el]) => [key, el.dataset.name])])
+  const titles = new Map([["dominios", root.dataset.catalogTitle], ...[...articles].map(([key, el]) => [key, el.dataset.name])])
   const detail = $("[data-detail]"), catalog = $("[data-catalog]"), stage = $("[data-stage]"), logo = $(".wordmark")
   let view = keyOf(root.dataset.view), globe = null
 
@@ -33,7 +33,7 @@ async function start(root) {
     detail.scrollTop = 0
     catalog.hidden = view !== "dominios"
     navLinks.forEach((a) => (a.dataset.goto === String(view) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")))
-    document.title = titles.has(view) ? `${titles.get(view)} | Mundo Bélico` : "Mundo Bélico, o planeta de Guerras Secretas"
+    document.title = titles.has(view) ? `${titles.get(view)} | ${root.dataset.site}` : root.dataset.title
     if (push && urls.get(view) !== location.pathname) history.pushState({}, "", urls.get(view))
     const target = articles.get(view)?.querySelector("h1") ?? (view === "dominios" ? catalog.querySelector("h1") : navLinks.find((a) => a.offsetParent))
     if (previous !== view && push) target.focus({ preventScroll: true })
@@ -97,7 +97,7 @@ async function start(root) {
     let look = "filme"
     try { look = localStorage.getItem("visual") === "quadrinhos" ? "quadrinhos" : "filme" } catch { /* sem armazenamento, usa o padrão */ }
     globe = await createGlobe({
-      stage, insets,
+      stage, insets, moonName: root.dataset.moon,
       names: new Map([...articles].filter(([key]) => isDomain(key)).map(([key, el]) => [key, el.dataset.name])),
       onSelect: (key) => show(key),
     })
@@ -113,6 +113,6 @@ async function start(root) {
     paint()
   } catch (error) {
     console.error(error)
-    $("[data-notice]").textContent = "Este navegador não conseguiu abrir o globo 3D. Abra Territórios para ver tudo em lista ou ative a aceleração de hardware."
+    $("[data-notice]").textContent = root.dataset.failed
   }
 }

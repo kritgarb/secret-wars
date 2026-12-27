@@ -2,7 +2,7 @@ import { Vector3 } from "three"
 import { toVector } from "globe/sphere"
 
 // Nomes sobre o globo. Mostra os maiores primeiro e esconde o que colidir ou virar para trás.
-export function createLabels(container, names, places) {
+export function createLabels(container, names, moonName, places) {
   const labels = [...names].map(([id, text]) => {
     const element = document.createElement("span")
     element.textContent = text
@@ -13,7 +13,7 @@ export function createLabels(container, names, places) {
   measure()
   document.fonts?.ready.then(measure)
   const moonLabel = document.createElement("span")
-  moonLabel.textContent = "Luganenhum, a lua"
+  moonLabel.textContent = moonName
   container.append(moonLabel)
   const v = new Vector3(), eye = new Vector3()
 

@@ -3,33 +3,33 @@
   <p class="summary"><%= domain.summary %></p>
   <dl>
     <div>
-      <dt>Quem governa</dt>
-      <dd><%= domain.baron || "Sem barão identificado" %></dd>
+      <dt><%= t("domains.ruler") %></dt>
+      <dd><%= domain.baron || t("domains.no_ruler") %></dd>
     </div>
     <div>
-      <dt>Realidade de origem</dt>
-      <dd><%= domain.earth ? "Terra-#{domain.earth}" : "Várias misturadas" %></dd>
+      <dt><%= t("domains.reality") %></dt>
+      <dd><%= domain.earth ? t("domains.earth", number: domain.earth) : t("domains.mixed") %></dd>
     </div>
   </dl>
-  <h2>Onde ler</h2>
+  <h2><%= t("domains.read") %></h2>
   <% if domain.comics.any? %>
     <ul class="comics">
       <% domain.comics.each do |comic| %>
         <li>
           <strong><%= comic.url ? link_to(comic.title, comic.url, rel: "noopener", target: "_blank") : comic.title %></strong>
           <% if comic.original %><span lang="en"><%= comic.original %></span><% end %>
-          <span><%= issues_label(comic) %><%= ", a partir de #{month_and_year(comic.on_sale)}" if comic.on_sale %></span>
+          <span><%= issues_label(comic) %><%= t("domains.comic.since", date: l(comic.on_sale, format: :month_year)) if comic.on_sale %></span>
           <% if comic.writers.any? %>
-            <span>Roteiro de <%= comic.writers.to_sentence %><%= ", arte de #{comic.artists.to_sentence}" if comic.artists.any? %></span>
+            <span><%= t("domains.comic.writers", names: comic.writers.to_sentence) %><%= t("domains.comic.artists", names: comic.artists.to_sentence) if comic.artists.any? %></span>
           <% end %>
         </li>
       <% end %>
     </ul>
   <% else %>
-    <p>Este território não teve série própria.</p>
+    <p><%= t("domains.no_series") %></p>
   <% end %>
   <% if domain.neighbors.any? %>
-    <h2><%= domain.beyond_shield? ? "Além do Escudo" : "Territórios vizinhos" %></h2>
+    <h2><%= domain.beyond_shield? ? t("domains.beyond_shield") : t("domains.neighbors") %></h2>
     <ul class="neighbors">
       <% domain.neighbors.each do |neighbor| %>
         <li><a href="<%= domain_path(neighbor) %>" data-goto="<%= neighbor.number %>"><img src="<%= neighbor.piece_path %>" alt="" width="360" height="280" loading="lazy" decoding="async"><%= neighbor.name %></a></li>

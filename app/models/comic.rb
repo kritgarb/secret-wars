@@ -3,7 +3,7 @@ class Comic
   DATA_PATH = Rails.root.join("config/battleworld/comics.yml")
   CACHE_PATH = Rails.root.join("config/battleworld/gcd_cache.json")
 
-  attr_reader :key, :title, :original, :issues, :gcd_id, :on_sale, :writers, :artists
+  attr_reader :key, :issues, :gcd_id, :on_sale, :writers, :artists
 
   class << self
     def all = @all ||= load_all
@@ -30,7 +30,11 @@ class Comic
   end
 
   # Título com que a série é catalogada nos EUA.
-  def us_title = original || title
+  def us_title = @original || @title
+  def title = I18n.locale == :en ? us_title : @title
+  # Só há o que mostrar quando o título da página é uma tradução.
+  def original = (@original unless I18n.locale == :en)
+  def all_titles = [ @title, @original ].compact
   def single_issue? = issues == "1"
   def url = gcd_id && "https://www.comics.org/series/#{gcd_id}/"
 end

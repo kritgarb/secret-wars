@@ -54,6 +54,7 @@ h1:focus-visible { outline: none; }
 .bar nav { display: flex; gap: 1.75rem; margin-left: auto; }
 .bar nav a { font: 800 1.25rem/1 var(--display); letter-spacing: .02em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
 .bar nav a:hover, .bar nav a[aria-current] { color: var(--yellow); }
+.bar .language { color: var(--iron); }
 .bar .brand { align-self: flex-start; width: 11.5rem; }
 .atlas[data-view=""] :is(.brand, .home-link) { display: none; }
 .atlas[data-view="dominios"] .bar { background: var(--field); }
@@ -158,8 +159,8 @@ h1:focus-visible { outline: none; }
 /* Em pé: planeta em cima, texto embaixo. */
 @media (max-width: 700px), (max-width: 1000px) and (orientation: portrait) {
   .atlas { --bar: 3.75rem; }
-  .bar nav { gap: 1rem; }
-  .bar nav a { font-size: 1.125rem; }
+  .bar nav { gap: .85rem; }
+  .bar nav a { font-size: 1.0625rem; }
   .atlas .home-link { display: none; }
   .wordmark { top: 3.25rem; width: min(100vw, 40rem); mask-image: linear-gradient(transparent, #000 22%); /* funde o corte reto do logo */ }
   .bar .brand { width: 7.75rem; }
@@ -177,6 +178,11 @@ h1:focus-visible { outline: none; }
   .pieces { grid-template-columns: repeat(2, 1fr); }
   .pieces a { padding: 1rem; }
   .pieces strong { font-size: 1.5rem; }
+}
+
+@media (max-width: 350px) {
+  .look span { padding: 0 .7rem; }
+  .zoom button { width: 2.5rem; }
 }
 
 /* Celular deitado: pouca altura. */

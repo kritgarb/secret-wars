@@ -1,31 +1,54 @@
-# Files in the config/locales directory are used for internationalization and
-# are automatically loaded by Rails. If you want to use locales other than
-# English, add the necessary files in this directory.
-#
-# To use the locales, use `I18n.t`:
-#
-#     I18n.t "hello"
-#
-# In views, this is aliased to just `t`:
-#
-#     <%= t("hello") %>
-#
-# To use a different locale, set it with `I18n.locale`:
-#
-#     I18n.locale = :es
-#
-# This would use the information in config/locales/es.yml.
-#
-# To learn more about the API, please read the Rails Internationalization guide
-# at https://guides.rubyonrails.org/i18n.html.
-#
-# Be aware that YAML interprets the following case-insensitive strings as
-# booleans: `true`, `false`, `on`, `off`, `yes`, `no`. Therefore, these strings
-# must be quoted to be interpreted as strings. For example:
-#
-#     en:
-#       "yes": yup
-#       enabled: "ON"
-
 en:
-  hello: "Hello world"
+  date:
+    formats:
+      month_year: "%B %Y"
+  site:
+    name: Battleworld
+    title: Battleworld, the planet of Secret Wars
+    description: Explore the domains of Battleworld in 3D, the planet Doctor Doom created in Secret Wars (2015), and the comics set in each one.
+    logo: "Secret Wars: Battleworld"
+    logo_home: Battleworld, home page
+  nav:
+    label: Main
+    planet: Planet
+    domains: Domains
+    films: Films & comics
+  globe:
+    label: 3D globe of Battleworld. To browse with the keyboard, open Domains.
+    loading: Loading the planet…
+    failed: This browser could not open the 3D globe. Open Domains to see everything as a list, or turn on hardware acceleration.
+    moon: Knowhere, the moon
+    look: Planet style
+    film: Film
+    comics: Comics
+    zoom_out: Zoom out
+    zoom_in: Zoom in
+  home:
+    intro: Doctor Doom gathered what was left of the multiverse into a single planet. Spin the globe and tap a domain to see who rules it and which comic to read.
+    action: See all 41 domains
+    legal: Fan project, not affiliated with Marvel or Disney. Names and logo belong to Marvel.
+    data: "Comics data:"
+    source: Source code on GitHub
+  domains:
+    title: 41 pieces of dead worlds
+    description: The 41 domains of Battleworld, from Greenland to the Shield, and who rules each one.
+    search: Search domain, ruler or comic
+    empty: Nothing by that name. Try a ruler, such as “Maestro”, or a comic title.
+    ruler: Ruler
+    no_ruler: No known baron
+    reality: Home reality
+    earth: Earth-%{number}
+    mixed: Several, mixed
+    read: Where to read
+    no_series: This domain never had its own series.
+    neighbors: Neighboring domains
+    beyond_shield: Beyond the Shield
+    comic:
+      single_issue: "Issue #1"
+      issues: "Issues #%{first} to #%{last}"
+      since: ", from %{date}"
+      writers: Written by %{names}
+      artists: ", art by %{names}"
+  films:
+    title: From comics to film
+    description: "Which comics inspired Avengers: Doomsday and what to expect from Avengers: Secret Wars."

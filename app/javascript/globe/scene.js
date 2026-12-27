@@ -8,7 +8,7 @@ const RELIEF = 0.11, SEA_LEVEL = 0.3
 const SHIELD = 41, DOOMSTADT = 19, WEIRDWORLD = 10, MANHATTAN = 20
 const elevation = (value) => 1 + (value - SEA_LEVEL) * RELIEF
 
-export async function createGlobe({ stage, names, insets, onSelect }) {
+export async function createGlobe({ stage, names, moonName, insets, onSelect }) {
   const canvas = stage.querySelector("canvas")
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true })
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
@@ -219,7 +219,7 @@ export async function createGlobe({ stage, names, insets, onSelect }) {
     comic.visible = !movie
   }
 
-  const updateLabels = createLabels(stage.querySelector("[data-labels]"), names, places)
+  const updateLabels = createLabels(stage.querySelector("[data-labels]"), names, moonName, places)
   const clock = new THREE.Clock(), gold = new THREE.Color("#e8a317"), black = new THREE.Color(0)
   const lightAim = new THREE.Vector3()
   let elapsed = 0

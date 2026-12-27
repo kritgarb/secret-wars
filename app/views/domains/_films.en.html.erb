@@ -1,0 +1,41 @@
+<article data-article="filmes" data-name="<%= t("nav.films") %>" data-url="<%= films_path %>" <%= "hidden" unless selected %>>
+  <h1 tabindex="-1" data-fit="<%= title_fit(t("films.title")) %>"><%= t("films.title") %></h1>
+  <p class="summary">The two Avengers films that close the saga draw on the same comics, without adapting any of them to the letter.</p>
+
+  <h2>Avengers: Doomsday</h2>
+  <p>Released on December 18, 2026.</p>
+  <details>
+    <summary>Show the comics (light spoilers for the premise)</summary>
+    <ul class="comics">
+      <li><strong>Time Runs Out</strong> <span>Avengers and New Avengers, 2014 to 2015, by Jonathan Hickman</span>
+        The most direct influence, named by Kevin Feige. It is the source of the incursions, in which realities collide and destroy each other.</li>
+      <li><strong>Secret Wars</strong> <span>Issue #1, 2015, by Jonathan Hickman and Esad Ribić</span>
+        The start of the saga in which the universes come to an end.</li>
+      <li><strong>Secret Wars</strong> <span>1984, by Jim Shooter and Mike Zeck</span>
+        The original saga, cited by the Russo brothers as an inspiration.</li>
+    </ul>
+    <p>The biggest difference: the Illuminati, central to Hickman's comics, are not in the film.</p>
+  </details>
+
+  <h2>Avengers: Secret Wars</h2>
+  <p>Due on December 17, 2027. For now, only what has been announced can be covered.</p>
+  <ul class="comics">
+    <li><strong>Secret Wars</strong> <span>Issues #1 to #9, 2015, by Jonathan Hickman and Esad Ribić</span>
+      The main inspiration, according to Marvel. In it, Doom rules the planet on this map from <%= link_to "Doomstadt", domain_path("destinopolis"), data: { goto: 19 } %>.</li>
+    <li><strong>Secret Wars</strong> <span>1984, by Jim Shooter and Mike Zeck</span>
+      Also cited by the directors.</li>
+  </ul>
+  <p>There is no confirmation yet of which domains or tie-in series appear in the film.</p>
+
+  <h2>Sources</h2>
+  <ul class="sources">
+    <% {
+      "Marvel: everything about Avengers: Secret Wars" => "https://www.marvel.com/articles/movies/avengers-secret-wars-everything-to-know",
+      "SlashFilm: changes from the comics" => "https://www.slashfilm.com/2350922/avengers-doomsday-biggest-changes-marvel-comics-explained/",
+      "Looper: the comic that most inspired the film" => "https://www.looper.com/2339443/marvel-comic-book-avengers-doomsday-inspiration-explained/",
+      "Inverse: the comics behind the films" => "https://www.inverse.com/entertainment/avengers-doomsday-secret-wars-comic-books-explained"
+    }.each do |label, url| %>
+      <li><%= link_to label, url, rel: "noopener", target: "_blank" %></li>
+    <% end %>
+  </ul>
+</article>

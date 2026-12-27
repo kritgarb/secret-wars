@@ -1,5 +1,5 @@
-<article data-article="filmes" data-name="Filmes e HQs" data-url="<%= films_path %>" <%= "hidden" unless selected %>>
-  <h1 tabindex="-1" data-fit="14">Dos quadrinhos ao cinema</h1>
+<article data-article="filmes" data-name="<%= t("nav.films") %>" data-url="<%= films_path %>" <%= "hidden" unless selected %>>
+  <h1 tabindex="-1" data-fit="<%= title_fit(t("films.title")) %>"><%= t("films.title") %></h1>
   <p class="summary">Os dois filmes dos Vingadores que fecham a saga se inspiram nas mesmas HQs, sem adaptar nenhuma ao pé da letra.</p>
 
   <h2>Vingadores: Doomsday</h2>

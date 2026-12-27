@@ -1,40 +1,44 @@
 <%
   case @view
   when "filmes"
-    content_for :title, "Filmes e HQs | Mundo Bélico"
-    content_for :description, "Quais quadrinhos inspiraram Vingadores: Doomsday e o que esperar de Vingadores: Guerras Secretas."
+    content_for :title, "#{t("nav.films")} | #{t("site.name")}"
+    content_for :description, t("films.description")
   when "dominios"
-    content_for :title, "Territórios | Mundo Bélico"
-    content_for :description, "Os 41 territórios do Mundo Bélico, da Terra Verde ao Escudo, com quem governa cada um."
+    content_for :title, "#{t("nav.domains")} | #{t("site.name")}"
+    content_for :description, t("domains.description")
   when /\d/
-    content_for :title, "#{@selected.name} | Mundo Bélico"
+    content_for :title, "#{@selected.name} | #{t("site.name")}"
     content_for :description, @selected.summary
   end
   detail_open = @selected || @view == "filmes"
 %>
-<div class="atlas" data-atlas data-view="<%= @view %>" data-look="filme">
-  <h1 class="wordmark"><%= image_tag "logo.webp", alt: "Guerras Secretas: Mundo Bélico", width: 1470, height: 500 %></h1>
+<%= tag.div class: "atlas", data: {
+  atlas: "", view: @view, look: "filme", site: t("site.name"), title: t("site.title"),
+  catalog_title: t("nav.domains"), moon: t("globe.moon"), failed: t("globe.failed")
+} do %>
+  <h1 class="wordmark"><%= image_tag "logo.webp", alt: t("site.logo"), width: 1470, height: 500 %></h1>
 
   <div class="stage" data-stage>
-    <canvas aria-label="Globo 3D do Mundo Bélico. Para navegar pelo teclado, abra Territórios."></canvas>
+    <canvas aria-label="<%= t("globe.label") %>"></canvas>
     <div class="labels" data-labels aria-hidden="true"></div>
   </div>
-  <p class="notice" data-notice role="status">Carregando o planeta…</p>
+  <p class="notice" data-notice role="status"><%= t("globe.loading") %></p>
 
   <header class="bar">
-    <a class="brand" href="<%= root_path %>" data-goto=""><%= image_tag "logo.webp", alt: "Mundo Bélico, página inicial", width: 1470, height: 500 %></a>
-    <nav aria-label="Principal">
-      <a class="home-link" href="<%= root_path %>" data-goto="" <%= tag.attributes("aria-current": ("page" if @view.empty?)) %>>Planeta</a>
-      <a href="<%= domains_path %>" data-goto="dominios" <%= tag.attributes("aria-current": ("page" if @view == "dominios")) %>>Territórios</a>
-      <a href="<%= films_path %>" data-goto="filmes" <%= tag.attributes("aria-current": ("page" if @view == "filmes")) %>>Filmes e HQs</a>
+    <a class="brand" href="<%= root_path %>" data-goto=""><%= image_tag "logo.webp", alt: t("site.logo_home"), width: 1470, height: 500 %></a>
+    <nav aria-label="<%= t("nav.label") %>">
+      <a class="home-link" href="<%= root_path %>" data-goto="" <%= tag.attributes("aria-current": ("page" if @view.empty?)) %>><%= t("nav.planet") %></a>
+      <a href="<%= domains_path %>" data-goto="dominios" <%= tag.attributes("aria-current": ("page" if @view == "dominios")) %>><%= t("nav.domains") %></a>
+      <a href="<%= films_path %>" data-goto="filmes" <%= tag.attributes("aria-current": ("page" if @view == "filmes")) %>><%= t("nav.films") %></a>
+      <a class="language" href="?lang=<%= other_language[:code] %>" lang="<%= other_language[:lang] %>" hreflang="<%= other_language[:lang] %>" title="<%= other_language[:name] %>" aria-label="<%= other_language[:name] %>"><%= other_language[:code].upcase %></a>
     </nav>
   </header>
 
   <main>
     <div class="intro">
-      <p>O Doutor Destino juntou os restos do multiverso em um só planeta. Gire o globo e toque em um território para saber quem manda ali e em qual HQ ler.</p>
-      <a class="action" href="<%= domains_path %>" data-goto="dominios">Ver os 41 territórios</a>
-      <p class="legal">Projeto de fã, sem vínculo com Marvel ou Disney. Nomes e logotipo são da Marvel.<br>Dados das HQs: <a href="https://www.comics.org" rel="noopener">Grand Comics Database</a>, CC BY-SA 4.0.<br><a href="https://github.com/kritgarb/secret-wars" rel="noopener">Código do site no GitHub</a></p>
+      <p><%= t("home.intro") %></p>
+      <a class="action" href="<%= domains_path %>" data-goto="dominios"><%= t("home.action") %></a>
+      <p class="legal"><%= t("home.legal") %><br><%= t("home.data") %> <a href="https://www.comics.org" rel="noopener">Grand Comics Database</a>, CC BY-SA 4.0.<br><a href="https://github.com/kritgarb/secret-wars" rel="noopener"><%= t("home.source") %></a></p>
     </div>
 
     <section class="detail" data-detail <%= "hidden" unless detail_open %>>
@@ -46,8 +50,8 @@
 
     <section class="catalog" data-catalog <%= "hidden" unless @view == "dominios" %>>
       <div class="catalog-head">
-        <h1 tabindex="-1">41 pedaços de mundos mortos</h1>
-        <input type="search" data-search placeholder="Buscar território, governante ou HQ" aria-label="Buscar território, governante ou HQ" autocomplete="off">
+        <h1 tabindex="-1"><%= t("domains.title") %></h1>
+        <input type="search" data-search placeholder="<%= t("domains.search") %>" aria-label="<%= t("domains.search") %>" autocomplete="off">
       </div>
       <ul class="pieces" data-list>
         <% @domains.each do |domain| %>
@@ -55,24 +59,24 @@
             <a href="<%= domain_path(domain) %>" data-goto="<%= domain.number %>">
               <img src="<%= domain.piece_path %>" alt="" width="360" height="280" loading="lazy" decoding="async">
               <strong><%= domain.name %></strong>
-              <span><%= domain.baron || "Sem barão identificado" %></span>
+              <span><%= domain.baron || t("domains.no_ruler") %></span>
             </a>
           </li>
         <% end %>
       </ul>
-      <p class="empty" data-empty hidden>Nada com esse nome. Tente um governante, como “Maestro”, ou o título de uma HQ.</p>
+      <p class="empty" data-empty hidden><%= t("domains.empty") %></p>
     </section>
   </main>
 
   <div class="controls" data-controls hidden>
     <fieldset class="look">
-      <legend>Visual do planeta</legend>
-      <label><input type="radio" name="look" value="filme" checked><span>Filme</span></label>
-      <label><input type="radio" name="look" value="quadrinhos"><span>Quadrinhos</span></label>
+      <legend><%= t("globe.look") %></legend>
+      <label><input type="radio" name="look" value="filme" checked><span><%= t("globe.film") %></span></label>
+      <label><input type="radio" name="look" value="quadrinhos"><span><%= t("globe.comics") %></span></label>
     </fieldset>
     <div class="zoom">
-      <button type="button" data-zoom-by="1.25" aria-label="Afastar">−</button>
-      <button type="button" data-zoom-by="0.8" aria-label="Aproximar">+</button>
+      <button type="button" data-zoom-by="1.25" aria-label="<%= t("globe.zoom_out") %>">−</button>
+      <button type="button" data-zoom-by="0.8" aria-label="<%= t("globe.zoom_in") %>">+</button>
     </div>
   </div>
-</div>
+<% end %>

@@ -35,4 +35,19 @@ class DomainTest < ActiveSupport::TestCase
     assert_equal (1..40).map(&:to_s), places.keys.sort_by(&:to_i)
     assert places.values.all? { |place| place["area"].positive? }
   end
+
+  test "todo domínio tem os textos nos dois idiomas" do
+    Domain.all.each do |domain|
+      portuguese = [ domain.name, domain.summary, domain.baron ]
+      english = I18n.with_locale(:en) { [ domain.name, domain.summary, domain.baron ] }
+      assert_not_equal portuguese[1], english[1]
+      assert_equal portuguese.map(&:present?), english.map(&:present?), domain.slug
+    end
+  end
+
+  test "os dois arquivos de idioma têm as mesmas chaves" do
+    keys = ->(tree, path = []) { tree.is_a?(Hash) ? tree.flat_map { |key, value| keys.(value, [ *path, key ]) } : [ path.join(".") ] }
+    portuguese, english = %w[pt-BR en].map { |locale| keys.(YAML.load_file(Rails.root.join("config/locales/#{locale}.yml"))[locale].except("support", "date")) }
+    assert_equal portuguese.sort, english.sort
+  end
 end

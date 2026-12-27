@@ -1,0 +1,42 @@
+# Textos em inglês de cada domínio, pelo número do mapa. O nome em inglês é o "original" de domains.yml.
+1: { baron: Red King, summary: "An irradiated jungle where almost everything that breathes has turned into a Hulk. A gladiator Steve Rogers is sent in with a Devil Dinosaur as his partner." }
+2: { baron: Maestro, summary: "What was left after the nuclear war. The Maestro, an old, clever and cruel Hulk, rules the ruins while a band of rebels tries to bring him down." }
+3: { baron: Apocalypse, summary: "Here Charles Xavier died too soon and Apocalypse won. Humans are hunted, and Magneto's X-Men are the resistance." }
+4: { baron: Khonshu and Bast, summary: "An Egypt that never stopped being an empire. The moon god Khonshu is in charge, and the kingdoms of north and south live under his cult." }
+5: { baron: Tony Stark, summary: "A disease in the air forces everyone to live inside a suit of armor. Tony and Arno Stark fight over who controls the technology, and the city pays the price." }
+6: { baron: Governor Roxxon, summary: "Marvel's Wild West. In the town of Timely, Sheriff Steve Rogers stands up to Mayor Wilson Fisk to protect Red Wolf." }
+7: { baron: Spider Queen, summary: "Manhattan was infected, and its people became spider creatures serving the Queen. Agent Venom leads those who still resist." }
+8: { baron: Regent, summary: "Peter Parker and Mary Jane are still married and raising their daughter, Annie. To keep her alive, he hides his powers from a tyrant who devours super-powered people." }
+9: { baron: King James, summary: "The England of 1602, with heroes born centuries early. Angela and Serah hunt witches at a court full of pacts." }
+10: { baron: Morgan le Fay, summary: "Scraps of magical realms that fit nowhere else. Arkon the barbarian wanders floating islands and impossible seas, looking for the way home." }
+11: { baron: Zheng Zu, summary: "Martial arts settle everything here, including who rules. Shang-Chi, exiled and wanted, returns to face his own father in the tournament." }
+12: { baron: Hyperion, summary: "The Squadron Sinister conquered its neighbors one by one and calls it peace. Hyperion rules, and Nighthawk plots against him." }
+13: { baron: null, summary: "A patch of Martian soil in the middle of the continent. It appears on the official map but never had a series of its own." }
+14: { baron: Thor Corps, summary: "The headquarters of Doom's police. Every Thor from every universe carries a hammer here, and two of them are investigating a string of murders." }
+15: { baron: Braddock family, summary: "The highlands of the Braddocks. One of the first barons brought to trial before Doom's throne comes from here." }
+16: { baron: Norman Osborn, summary: "A New York that draws in Spiders from many realities. Gwen, Noir, Spider-Ham and others realize they should not all be in the same place." }
+17: { baron: null, summary: "The heroes are children, and the war between Avengers and X-Men is a neighborhood squabble. The lightest domain on the planet." }
+18: { baron: Sheriff Strange, summary: "The island of Stephen Strange, Doom's right hand. He keeps here what the emperor must not know." }
+19: { baron: God Emperor Doom, summary: "The center of everything. From his throne in the World Tree, Doom judges the barons, and his word is both law and religion." }
+20: { baron: Medusa, summary: "The two Manhattans that collided at the end of the multiverse, the classic one and the Ultimate one, now share the same streets. Attilan floats above, and a city of monsters lives below." }
+21: { baron: Several barons, summary: "Neighboring cities with opposite rules. The Guardians of the Galaxy patrol one of them while its people start to remember the world before." }
+22: { baron: Divided government, summary: "The Civil War never ended. Years later, a country split in half separates Tony Stark's Iron side from Steve Rogers' Blue side." }
+23: { baron: null, summary: "A crime-movie city populated by animals. Howard is the only human and, naturally, the prime suspect in a crime." }
+24: { baron: null, summary: "A 1920s flying adventure. Pilot Karl Kaufmann takes on a passenger, strays off course and crashes in dinosaur country." }
+25: { baron: null, summary: "A prehistoric valley of volcanoes and giant reptiles, home of Moon Boy and Devil Dinosaur. It had no series of its own." }
+26: { baron: Hydra confederation, summary: "The world where Hydra won. Ian Rogers, raised as Captain America's son, arrives to find an empire to overthrow." }
+27: { baron: Miguel Stone, summary: "The future of corporations. The Avengers of 2099 are Alchemax employees, and the Defenders show up to get in the way of the contract." }
+28: { baron: Jacqueline Cochran, summary: "An isolated air base. Carol Danvers and her squadron start asking the forbidden question: what lies above the sky?" }
+29: { baron: King Magnus, summary: "Magneto won, and mutants are the nobility. The royal family seems untouchable, until the children start fighting over the throne." }
+30: { baron: President Robert Kelly, summary: "Mutants live in camps guarded by Sentinels. Christina, daughter of Kitty Pryde and Colossus, may be the last hope." }
+31: { baron: null, summary: "The villains won decades ago and split the desert among themselves. An aging Logan decides to cross the border, which the law forbids." }
+32: { baron: null, summary: "The height of mutant culture, where humans are the minority. Magneto runs the school, and the X-Men's old guard is losing its powers." }
+33: { baron: President Robert Kelly, summary: "The X-Men of the 1990s cartoon, with the same outfits and the same mall. Cassandra Nova arrives with a rehabilitation center for mutants." }
+34: { baron: Baron Mordo, summary: "A city where murder is a regular profession. M.O.D.O.K. is the best in the business, until he falls in love with a Thor who drops from the sky." }
+35: { baron: Jennifer Walters, summary: "An island nation protected by A-Force, an all-female team led by She-Hulk. A visitor made of stars changes everything." }
+36: { baron: Mister Sinister, summary: "Mister Sinister's laboratory, populated by clones he makes himself. He is the baron who most enjoys provoking the emperor." }
+37: { baron: Scott Summers, summary: "The demons rose, and Manhattan never recovered. Once a year, Colossus goes into hell to try to rescue his sister, Illyana." }
+38: { baron: null, summary: "The zombie heroes and villains are kept on this side of the wall. Whoever defies Doom is thrown in here, and almost no one comes back." }
+39: { baron: Ultron, summary: "Ultron wiped out everything organic and called the result perfection. It borders the zombies, and the two sides are at war." }
+40: { baron: Annihilation Wave, summary: "Swarms of insects devoured almost the entire population. A family that joins the Nova Corps is looking for the Infinity Gems, and so is Thanos." }
+41: { baron: Abigail Brand (commander), summary: "The wall that separates the domains from the worst of the south. Being sent to serve here is the empire's most common punishment." }

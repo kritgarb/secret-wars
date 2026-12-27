@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="<%= I18n.locale %>">
   <head>
     <meta charset="utf-8">
-    <title><%= content_for(:title) || "Mundo Bélico, o planeta de Guerras Secretas" %></title>
+    <title><%= content_for(:title) || t("site.title") %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="#030605">
-    <meta name="description" content="<%= content_for(:description) || "Explore em 3D os territórios do Mundo Bélico, o planeta criado pelo Doutor Destino em Guerras Secretas (2015), e as HQs que se passam em cada um." %>">
+    <meta name="description" content="<%= content_for(:description) || t("site.description") %>">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
     <link rel="icon" href="/icon.svg" type="image/svg+xml">

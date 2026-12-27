@@ -4,3 +4,57 @@ pt-BR:
       words_connector: ", "
       two_words_connector: " e "
       last_word_connector: " e "
+  date:
+    month_names: [~, janeiro, fevereiro, março, abril, maio, junho, julho, agosto, setembro, outubro, novembro, dezembro]
+    formats:
+      month_year: "%B de %Y"
+  site:
+    name: Mundo Bélico
+    title: Mundo Bélico, o planeta de Guerras Secretas
+    description: Explore em 3D os territórios do Mundo Bélico, o planeta criado pelo Doutor Destino em Guerras Secretas (2015), e as HQs que se passam em cada um.
+    logo: "Guerras Secretas: Mundo Bélico"
+    logo_home: Mundo Bélico, página inicial
+  nav:
+    label: Principal
+    planet: Planeta
+    domains: Territórios
+    films: Filmes e HQs
+  globe:
+    label: Globo 3D do Mundo Bélico. Para navegar pelo teclado, abra Territórios.
+    loading: Carregando o planeta…
+    failed: Este navegador não conseguiu abrir o globo 3D. Abra Territórios para ver tudo em lista ou ative a aceleração de hardware.
+    moon: Luganenhum, a lua
+    look: Visual do planeta
+    film: Filme
+    comics: Quadrinhos
+    zoom_out: Afastar
+    zoom_in: Aproximar
+  home:
+    intro: O Doutor Destino juntou os restos do multiverso em um só planeta. Gire o globo e toque em um território para saber quem manda ali e em qual HQ ler.
+    action: Ver os 41 territórios
+    legal: Projeto de fã, sem vínculo com Marvel ou Disney. Nomes e logotipo são da Marvel.
+    data: "Dados das HQs:"
+    source: Código do site no GitHub
+  domains:
+    title: 41 pedaços de mundos mortos
+    description: Os 41 territórios do Mundo Bélico, da Terra Verde ao Escudo, com quem governa cada um.
+    search: Buscar território, governante ou HQ
+    empty: Nada com esse nome. Tente um governante, como “Maestro”, ou o título de uma HQ.
+    ruler: Quem governa
+    no_ruler: Sem barão identificado
+    reality: Realidade de origem
+    earth: Terra-%{number}
+    mixed: Várias misturadas
+    read: Onde ler
+    no_series: Este território não teve série própria.
+    neighbors: Territórios vizinhos
+    beyond_shield: Além do Escudo
+    comic:
+      single_issue: Edição 1
+      issues: Edições %{first} a %{last}
+      since: ", a partir de %{date}"
+      writers: Roteiro de %{names}
+      artists: ", arte de %{names}"
+  films:
+    title: Dos quadrinhos ao cinema
+    description: "Quais quadrinhos inspiraram Vingadores: Doomsday e o que esperar de Vingadores: Guerras Secretas."
